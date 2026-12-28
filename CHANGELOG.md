@@ -1,5 +1,18 @@
 # 凪 Browser (jp.mirai.nagi) 更新履歴
 
+## v1.29 (versionCode 30) - 2026-12-28
+### 1. 日本語動画の英語音声トラック（吹き替え／自動吹き替え）対応の精度改善
+- **モバイル版 YouTube (`m.youtube.com`) の複数音声・自動吹き替え検出強化 (`assets/youtube_en.js`)**:
+  - プレーンテキスト／URLエンコード／Base64 の `xtags`（例：`acont=dubbed-auto:lang=en`）、`streamingData.formats`、およびモバイル版プレイヤーの入れ子短縮オブジェクト（`getAvailableAudioTracks()`）から英語吹き替え・英語自動吹き替えトラックを確実に検出し、日本語動画でも英語音声トラックがあれば許可して英語音声へ自動切替するように改善。
+  - `queryPlayerApi` に `signatureTimestamp` 等を付与し、フィード巡回や再生直後の不完全な応答だけで英語吹き替え付きの日本語動画を誤って非表示・ブロックしないように修正（プレイヤーのトラック一覧確定まで待機）。
+  - 設定メニュー親行（「音声トラック」等）を誤って隠さないよう調整しつつ、サブメニュー内の日本語音声・日本語字幕の選択禁止は引き続き維持。
+
+### 2. YouTube Shorts アイコン・ナビゲーションタブの完全非表示
+- **Shorts UI 要素の除去強化 (`assets/shorts.js`)**:
+  - モバイル版下部バーの「Shorts / ショート」アイコン（`ytm-pivot-bar-item-renderer` / `.pivot-shorts`）、デスクトップ版サイドバー・ミニガイドのショートアイコン、チャンネルの「ショート」タブ、検索フィルタチップ、ショート棚・サムネイルバッジを CSS＋DOM 監視の両面で完全に非表示化。
+
+---
+
 ## v1.28 (versionCode 29) - 2026-12-28
 ### 1. 広告・ポップアップ・別タブ広告ブロック強化（Pixiv 等対応）
 - **通常リンクと広告リンクの厳密な区別 (`Policy.isAdLink` / `adblock.js`)**:
