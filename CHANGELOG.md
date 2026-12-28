@@ -1,5 +1,30 @@
 # 凪 Browser (jp.mirai.nagi) 更新履歴
 
+## v1.28 (versionCode 29) - 2026-12-28
+### 1. 広告・ポップアップ・別タブ広告ブロック強化（Pixiv 等対応）
+- **通常リンクと広告リンクの厳密な区別 (`Policy.isAdLink` / `adblock.js`)**:
+  - Pixiv 広告ドメイン（`ads-pixiv.net`, `imp.pixiv.net`, `d.pixiv.org`）および主要アフィリエイト・ポップアップ・クリック追跡ネットワーク（`a8.net`, `valuecommerce.com`, `accesstrade.net`, `linksynergy.com`, `ad.dmm.com`, `propellerclick.com`, `onclickalgo.com`, `ad-maven.com` 等）と広告専用サブドメイン接頭辞をブロック対象に追加。
+  - Pixiv の外部遷移ラッパー `/jump.php` を展開して遷移先を判定し、広告・アフィリエイト・SNS への別タブ遷移はブロックしつつ、BOOTH 等の通常リンクや作品ページは正常に開けるように改善。
+  - `adblock.js` に広告リンククリックの事前遮断、`window.open` の非ユーザー操作ポップアップ／ポップアンダー遮断、Pixiv ポップアップ広告要素の除去を追加（ログイン・決済・Cookie 同意画面・正規ダイアログは引き続き保護）。
+
+### 2. バックグラウンドでの「新しいタブで開く」対応
+- **現在の画面を維持して後ろで開く (`Main.openBackgroundTab`)**:
+  - リンク長押しの「新しいタブで開く」および通常の `target="_blank"` リンクについて、現在の表示画面から切り替えずにバックグラウンドタブで開くように変更（タブ数バッジを即時更新・トースト通知）。
+  - ログイン・決済ページは操作性を保つため現在のタブで開き、YouTube リンクは引き続き英語学習モード専用タブ（`YoutubeTab`）へ安全に振り分け。
+
+### 3. YouTube の常時解放＋英語音声・英語字幕専用化
+- **YouTube 24 時間利用可能（英語音声限定）**:
+  - 既定ルール（`RemotePolicy` v2 / `policy.txt`）を YouTube 常時解放（0:00〜24:00）へ更新。1 日 30 分制限・朝 5 時リセット・30 分経過時の 2 倍×2 匹の猫表示・テザリング条件・ショート動画 24 時間ブロック・独立した視聴室および SNS ブロックはすべて維持。
+- **英語音声のみ選択可・日本語字幕の選択禁止 (`assets/youtube_en.js`)**:
+  - 日本語動画でも英語吹き替え音声があれば許可して英語音声を自動選択し、YouTube 設定メニュー内の非英語音声・非英語字幕オプションを非表示・選択不可に強化。
+  - `player.setOption('captions', 'track', ...)` をフックして英語字幕（手動／自動生成／公式英語自動翻訳）と字幕 OFF のみを許可し、日本語字幕の選択を完全禁止。
+  - 英語字幕が存在しない動画でも邪魔なバナーを出さず、英語音声のみでスムーズに再生可能（英語字幕の ON/OFF 切替・設定保存を維持）。
+
+### 4. Antigravity / ChatGPT 共通開発環境と GitHub Actions 自動配信
+- 完全なソースコードを非公開リポジトリ `mirai0099mattya-hash/nagi-browser` で一元管理し、GitHub Actions（`.github/workflows/ci-release.yml`）による自動テスト・オリジナル署名鍵による APK v3 署名・`android.txt` / `policy.txt` 生成・`nagi-browser-updates` への自動配信を整備。
+
+---
+
 ## v1.27 (versionCode 28) - 2026-12-27
 ### ホーム画面バージョン表示と更新管理画面の追加
 - **ホーム画面のバージョン表記**: タイトル「凪」の直上に、実際にインストールされているアプリの `PackageInfo` から動的取得したバージョン番号（例：`v1.27`）を薄いグレーの小さな文字で表示（固定文字列を廃止し、メニュー表記も動的取得に統一）。
