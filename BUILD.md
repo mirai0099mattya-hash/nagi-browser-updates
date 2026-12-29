@@ -87,3 +87,9 @@ remove_block=
 java -cp build/test-classes ReleaseSigner policy scripts/default-policy.txt policy.txt
 ```
 生成された `policy.txt`（末尾に `#SIG <Base64>` 付き）を配信先に配置すると、アプリの起動時・定期確認時・メニューの「自動更新 → 配信ルールを更新」実行時に署名検証のうえ即時反映されます。
+
+### 試験的な制限の配信・解除
+
+- 現行 v3 は `youtube_start=0` / `youtube_end=0` により通常 YouTube を終日停止し、`add_block` で追加 SNS を停止。視聴室の埋め込み再生例外は維持する。既存のAPKリリース番号は変更しない。
+- ルールのみの正式配信は、検証済み main から既存 CI の `publish=true` と `policy_only=true` を明示して実行する。署名・検証後に公開リポジトリの `policy.txt` だけを更新する。Androidのインストール確認は不要。
+- 解除時は **policy version を必ず増やし**、YouTube時間を元の `0`～`24` に戻し、追加ブロックの設定と関連テストを元に戻して同じ手順で配信する。古い署名済みポリシーを再配置しても既存端末には反映されない。
