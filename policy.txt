@@ -1,5 +1,5 @@
 NagiPolicy1
-version=3
+version=5
 general_24h=true
 youtube_start=0
 youtube_end=0
@@ -7,5 +7,6 @@ youtube_limit_min=30
 reset_hour=5
 cat_count=2
 cat_scale=2
-add_block=pinterest.com,pin.it,tumblr.com,weibo.com,weibo.cn,douyin.com,kuaishou.com,xiaohongshu.com,xhslink.com,discord.com,discord.gg,discordapp.com,discordapp.net,mixi.jp,mixi.social,mastodon.online,misskey.design,misskey.art,truthsocial.com,pixiv.net,pixiv.me,pximg.net,linevoom.line.me,timeline.line.me
-#SIG P5n48YPPiKW3V0bcjIQ4B4YsRUt5xm6IZbloWlvnZIM9mUYgRtAoRTvkBzY4jqKfXc/TXJ2XnV1bKDy7uxGnw973v96Pp9o9iHMfBZivJOCSod2C2cj1LcbYkrY52aVrUN88fpod/OVEd3UCLSY5MfGfzSmUXVX2N7wALn7d73plzJRcZ/1onhkkqYdo4jS4dR9RcXSXBmSndxpMfONM/ar8erME8vbb9yeTbYg0j/PDNEAy0v5TjZzz2ITeUIphLaBCdvU6EIf9Bf96p9CwF7R5Dsmyzt7S5j1mbaP0U0n5M3R2byra46ctjseh+r4VcB75YtSJtmMh39pXPnoZ/bMFXH30HPVpMFevPX7Ex2X+1YwCH16Ejtr54iRTTBzKNjNp/psGb7lyDk+U/ABNMK08W41qVnA0fWQnF/H9lfSOqVbIsoq0SLJN7FLNPiDxN+JoSMSM9WqcTXbsjTuRO1ydmlR8hhaP52kcvt6FdE2O0xFVqusRm21PGqvL2y7a
+add_allow=agent.tinyfish.ai,accounts.tinyfish.ai
+add_block=pinterest.com,pin.it,tumblr.com,weibo.com,weibo.cn,douyin.com,kuaishou.com,xiaohongshu.com,xhslink.com,discord.com,discord.gg,discordapp.com,discordapp.net,mixi.jp,mixi.social,mastodon.online,misskey.design,misskey.art,truthsocial.com,linevoom.line.me,timeline.line.me
+#SIG seQsU3Ru5deuTrEO4r7BFG3YaRHj92nRSjQ48a+LGhAZyRBPOwkyeG37CRctRR7TfeixJbQ94bqSxqLnbCYGmR/VtP6FUJlEfi9+XK5+pfNlsMKhKzQ43pmOs9EIMxG7c8n5thkmIfm4DH42oHzLBjIM3aUa2N1K9T4Vo8kXwpNHONLdc+ojKFlOuis2x/dBRCFzmewbXvUTWdgtJZRkYYFM7m6DV81vGWy6gUCW3u3PhCeniM1vlGfebMgPUJYXpIjaA2jDLvHOr3wdF53RRm2SR+Cji55DCd2gdlG2ScNARhugS/RPOYuMefLwtXPTYO8KSgG4Xak3VU0iy/QTJJKx7iwSEGjaPSNGVmgHe2YfaaC/L6DfSRH6kqC6zjjoc9UAvNNhkRjueP9mGVdLGFD/fm0B6ET+pEC5RL8w0mqr55U2LuvPptkhdF+02QCLCTbbcy0HyNXy2wR211/Xtn5LZWcExthbyo7KnhuHbEDOv12yjVbzspzR2UpWie4f
